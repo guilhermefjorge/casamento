@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casamento Guilherme & Brenda</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --lavanda: #B396C8;
+            --lavanda-medio: #967BB6;
+            --lavanda-escuro: #735D8C;
+            --lavanda-profundo: #4E3D5C;
+            --dourado: #C9A961;
+            --dourado-claro: #E8D5A3;
+            --marrom: #5C4033;
+            --marrom-claro: #8B7355;
+            --creme: #FAF6F0;
+            --branco: #FFFFFF;
+            --texto: #2A2A2A;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--texto);
+            line-height: 1.6;
+        }
+
+        /* Navegação */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(78, 61, 92, 0.97);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(115, 93, 140, 0.3);
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            padding: 1rem;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dourado-claro);
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--dourado);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: url('hero-foto.jpeg') center center / cover no-repeat;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(78, 61, 92, 0.6);
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 40%;
+            background: linear-gradient(to top, rgba(78, 61, 92, 0.9), transparent);
+        }
+
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(3rem, 10vw, 6rem);
+            font-weight: 400;
+            color: var(--branco);
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 20px rgba(0,0,0,0.3);
+        }
+
+        .hero .ampersand {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2rem, 6vw, 4rem);
+            color: var(--lavanda);
+            font-style: italic;
+            display: block;
+            margin: 0.5rem 0;
+        }
+
+        .hero .date {
+            font-size: 1.3rem;
+            letter-spacing: 4px;
+            color: var(--lavanda);
+            margin-top: 2rem;
+            font-weight: 400;
+        }
+
+        .hero .location {
+            font-size: 1rem;
+            color: var(--dourado-claro);
+            margin-top: 0.5rem;
+            font-weight: 300;
+        }
+
+        /* Countdown */
+        .countdown {
+            display: flex;
+            gap: 2rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .countdown-item {
+            text-align: center;
+            background: rgba(179, 150, 200, 0.15);
+            padding: 1.5rem 2rem;
+            border-radius: 10px;
+            border: 1px solid rgba(179, 150, 200, 0.3);
+        }
+
+        .countdown-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            color: var(--branco);
+            display: block;
+            font-weight: 600;
+        }
+
+        .countdown-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--lavanda);
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 2rem;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.8rem;
+            color: var(--lavanda-profundo);
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--marrom-claro);
+            font-weight: 400;
+            margin-bottom: 3rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Nossa História */
+        #historia {
+            background: linear-gradient(180deg, var(--creme) 0%, #F0EBE3 100%);
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--dourado) 0%, var(--marrom-claro) 100%);
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            width: 45%;
+            padding: 1.5rem;
+            background: var(--branco);
+            border-radius: 10px;
+            box-shadow: 0 5px 25px rgba(92, 64, 51, 0.15);
+            border-left: 4px solid var(--dourado);
+        }
+
+        .timeline-date {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            color: var(--marrom);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .timeline-text {
+            font-weight: 300;
+            font-size: 0.95rem;
+            color: var(--texto);
+        }
+
+        /* Cerimônia e Festa */
+        #cerimonia {
+            background: linear-gradient(180deg, var(--lavanda-escuro) 0%, var(--lavanda-profundo) 100%);
+            padding: 3.5rem 2rem;
+        }
+
+        #cerimonia .section-title {
+            color: var(--branco);
+        }
+
+        #cerimonia .section-subtitle {
+            color: var(--dourado-claro);
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .event-card {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(179, 150, 200, 0.1);
+            border-radius: 15px;
+            transition: transform 0.3s, background 0.3s;
+            border: 1px solid rgba(179, 150, 200, 0.3);
+        }
+
+        .event-card:hover {
+            transform: translateY(-5px);
+            background: rgba(179, 150, 200, 0.2);
+        }
+
+        .event-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: center;
+        }
+
+
+        .event-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: var(--dourado);
+            margin-bottom: 1rem;
+        }
+
+        .event-card p {
+            font-weight: 300;
+            margin-bottom: 0.5rem;
+            color: var(--creme);
+        }
+
+        .event-card .time {
+            color: var(--dourado-claro);
+            font-weight: 500;
+            font-size: 1.2rem;
+        }
+
+        /* Lista de Presentes */
+        #presentes {
+            background: linear-gradient(180deg, var(--creme) 0%, #F5F0E8 100%);
+        }
+
+        .gifts-intro {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            font-weight: 300;
+            color: var(--marrom);
+        }
+
+        .gifts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .gift-card {
+            background: var(--branco);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 25px rgba(92, 64, 51, 0.12);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(201, 169, 97, 0.2);
+        }
+
+        .gift-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 35px rgba(92, 64, 51, 0.2);
+        }
+
+        .gift-image {
+            height: 180px;
+            background: linear-gradient(135deg, var(--lavanda-medio) 0%, var(--lavanda-escuro) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .gift-info {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .gift-info h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            color: var(--lavanda-profundo);
+            margin-bottom: 0.5rem;
+        }
+
+        .gift-price {
+            color: var(--lavanda-escuro);
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .gift-btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background: linear-gradient(135deg, var(--lavanda-medio) 0%, var(--lavanda-escuro) 100%);
+            color: var(--branco);
+            text-decoration: none;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .gift-btn:hover {
+            background: linear-gradient(135deg, var(--lavanda-escuro) 0%, var(--lavanda-profundo) 100%);
+            transform: scale(1.05);
+        }
+
+        .pix-section {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 2rem;
+            background: var(--branco);
+            border-radius: 15px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 5px 25px rgba(115, 93, 140, 0.15);
+            border: 2px solid var(--lavanda-medio);
+        }
+
+        .pix-section h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            color: var(--lavanda-profundo);
+            margin-bottom: 1rem;
+        }
+
+
+        /* Mensagens */
+        #mensagens {
+            background: linear-gradient(180deg, var(--lavanda-escuro) 0%, var(--lavanda-profundo) 100%);
+        }
+
+        #mensagens .section-title {
+            color: var(--branco);
+        }
+
+        #mensagens .section-subtitle {
+            color: var(--dourado-claro);
+        }
+
+        .message-form-container {
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(179, 150, 200, 0.4);
+        }
+
+        .message-form .form-row {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .message-form .form-group {
+            flex: 1;
+            margin-bottom: 1rem;
+        }
+
+        .message-form label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--lavanda);
+        }
+
+        .message-form input,
+        .message-form textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid rgba(179, 150, 200, 0.4);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.3s, background 0.3s;
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--branco);
+        }
+
+        .message-form input::placeholder,
+        .message-form textarea::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .message-form input:focus,
+        .message-form textarea:focus {
+            outline: none;
+            border-color: var(--lavanda);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--lavanda) 0%, var(--lavanda-medio) 100%);
+            color: var(--branco);
+            border: none;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 20px rgba(179, 150, 200, 0.5);
+            background: linear-gradient(135deg, var(--lavanda-medio) 0%, var(--lavanda-escuro) 100%);
+        }
+
+        .messages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .message-card {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border-left: 4px solid var(--lavanda);
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .message-card.new-message {
+            background: rgba(179, 150, 200, 0.2);
+            border-left-color: var(--lavanda);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message-text {
+            font-style: italic;
+            font-weight: 300;
+            margin-bottom: 1rem;
+            color: var(--creme);
+        }
+
+        .message-author {
+            color: var(--lavanda);
+            font-weight: 500;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(180deg, var(--lavanda-profundo) 0%, #2E2339 100%);
+            color: var(--branco);
+            text-align: center;
+            padding: 4rem 2rem;
+            border-top: 3px solid var(--dourado);
+        }
+
+        footer h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            font-weight: 400;
+            margin-bottom: 1rem;
+            color: var(--dourado);
+        }
+
+        footer p {
+            font-weight: 300;
+            color: var(--creme);
+            opacity: 0.9;
+        }
+
+        footer .heart {
+            color: var(--lavanda);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1rem;
+            }
+
+            nav a {
+                font-size: 0.75rem;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item,
+            .timeline-item:nth-child(odd) {
+                flex-direction: column;
+                padding-left: 50px;
+            }
+
+            .timeline-content {
+                width: 100%;
+            }
+
+            .countdown {
+                gap: 1rem;
+            }
+
+            .countdown-number {
+                font-size: 2rem;
+            }
+        }
+
+        /* Animações de entrada */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#historia">Nossa História</a></li>
+            <li><a href="#cerimonia">Cerimônia</a></li>
+            <li><a href="#presentes">Presentes</a></li>
+            <li><a href="#mensagens">Mensagens</a></li>
+        </ul>
+    </nav>
+
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1>Guilherme</h1>
+            <span class="ampersand">&</span>
+            <h1>Brenda</h1>
+            <p class="date">11 de Outubro de 2026</p>
+            <p class="location">João Pessoa, PB</p>
+
+            <div class="countdown">
+                <div class="countdown-item">
+                    <span class="countdown-number" id="days">000</span>
+                    <span class="countdown-label">Dias</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="hours">00</span>
+                    <span class="countdown-label">Horas</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="minutes">00</span>
+                    <span class="countdown-label">Minutos</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="seconds">00</span>
+                    <span class="countdown-label">Segundos</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="historia">
+        <div class="container">
+            <h2 class="section-title fade-in">Nossa História</h2>
+            <p class="section-subtitle fade-in">Como tudo começou...</p>
+
+            <div class="timeline">
+                <div class="timeline-item fade-in">
+                    <div class="timeline-content">
+                        <p class="timeline-date">2020</p>
+                        <p class="timeline-text">Nos conhecemos em uma tarde ensolarada. Foi amor à primeira vista, uma conexão instantânea que mudaria nossas vidas para sempre.</p>
+                    </div>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-content">
+                        <p class="timeline-date">2021</p>
+                        <p class="timeline-text">Nosso primeiro ano juntos foi repleto de descobertas, viagens e momentos inesquecíveis. Aprendemos a amar cada detalhe um do outro.</p>
+                    </div>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-content">
+                        <p class="timeline-date">2023</p>
+                        <p class="timeline-text">Em um pôr do sol mágico, veio o pedido de casamento. Entre lágrimas de felicidade, dissemos "sim" para a nossa eternidade juntos.</p>
+                    </div>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-content">
+                        <p class="timeline-date">2025</p>
+                        <p class="timeline-text">E agora, estamos prestes a celebrar o início de uma nova jornada. Mal podemos esperar para compartilhar esse momento com você!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="cerimonia">
+        <div class="container">
+            <h2 class="section-title fade-in">Cerimônia & Festa</h2>
+            <p class="section-subtitle fade-in">Detalhes do nosso grande dia</p>
+
+            <div class="events-grid">
+                <div class="event-card fade-in">
+                    <div class="event-icon">
+                        <svg width="90" height="100" viewBox="0 0 80 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Escudo -->
+                            <path d="M5 5 L75 5 L75 55 Q75 80 40 88 Q5 80 5 55 Z" fill="#F5F0E8" stroke="#5C1A1A" stroke-width="2"/>
+                            <!-- Monte Carmelo -->
+                            <path d="M5 58 Q20 45 40 22 Q60 45 75 58 L75 55 Q75 80 40 88 Q5 80 5 55 Z" fill="#5C1A1A"/>
+                            <!-- Cruz carmelita no topo -->
+                            <rect x="37" y="12" width="6" height="20" fill="#5C1A1A"/>
+                            <path d="M33 16 L47 16 L45 20 L35 20 Z" fill="#5C1A1A"/>
+                            <!-- Estrela esquerda (parte branca) -->
+                            <polygon points="20,24 22,28 26,28 23,31 24,35 20,33 16,35 17,31 14,28 18,28" fill="#5C1A1A"/>
+                            <!-- Estrela direita (parte branca) -->
+                            <polygon points="60,24 62,28 66,28 63,31 64,35 60,33 56,35 57,31 54,28 58,28" fill="#5C1A1A"/>
+                            <!-- Estrela central (branca, na montanha) -->
+                            <polygon points="40,62 42,66 46,66 43,69 44,73 40,71 36,73 37,69 34,66 38,66" fill="#F5F0E8"/>
+                        </svg>
+                    </div>
+                    <h3>Cerimônia</h3>
+                    <p class="time">16:00</p>
+                    <p><strong style="color: var(--dourado);">Igreja do Carmo</strong></p>
+                    <p>Centro Histórico</p>
+                    <p>João Pessoa, PB</p>
+                </div>
+                <div class="event-card fade-in">
+                    <div class="event-icon">
+                        <svg width="120" height="130" viewBox="0 0 90 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Taça esquerda -->
+                            <path d="M20 20 C20 20 18 40 33 48" fill="none" stroke="#E8D5A3" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M15 15 L35 15 C35 15 34 38 27 44 C20 38 15 15 15 15 Z" fill="rgba(232,213,163,0.15)" stroke="#E8D5A3" stroke-width="1.5"/>
+                            <rect x="24" y="44" width="2" height="14" fill="#E8D5A3"/>
+                            <ellipse cx="25" cy="61" rx="8" ry="3" fill="none" stroke="#E8D5A3" stroke-width="1.5"/>
+                            <!-- Taça direita -->
+                            <path d="M70 20 C70 20 72 40 57 48" fill="none" stroke="#E8D5A3" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M55 15 L75 15 C75 15 74 38 67 44 C60 38 55 15 55 15 Z" fill="rgba(232,213,163,0.15)" stroke="#E8D5A3" stroke-width="1.5"/>
+                            <rect x="64" y="44" width="2" height="14" fill="#E8D5A3"/>
+                            <ellipse cx="65" cy="61" rx="8" ry="3" fill="none" stroke="#E8D5A3" stroke-width="1.5"/>
+                            <!-- Cruzamento das taças -->
+                            <path d="M33 48 Q45 38 57 48" fill="none" stroke="#E8D5A3" stroke-width="1.5" stroke-linecap="round"/>
+                            <!-- Bolhas -->
+                            <circle cx="22" cy="25" r="1.5" fill="#E8D5A3" opacity="0.6"/>
+                            <circle cx="28" cy="22" r="1" fill="#E8D5A3" opacity="0.5"/>
+                            <circle cx="25" cy="30" r="1.2" fill="#E8D5A3" opacity="0.4"/>
+                            <circle cx="68" cy="24" r="1.5" fill="#E8D5A3" opacity="0.6"/>
+                            <circle cx="63" cy="21" r="1" fill="#E8D5A3" opacity="0.5"/>
+                            <circle cx="66" cy="30" r="1.2" fill="#E8D5A3" opacity="0.4"/>
+                            <!-- Coração central -->
+                            <path d="M45 75 C45 75 38 68 38 64 C38 61 41 59 45 63 C49 59 52 61 52 64 C52 68 45 75 45 75 Z" fill="#E8D5A3" opacity="0.8"/>
+                            <!-- Brilhos de celebração -->
+                            <path d="M40 10 L41 7 L42 10 L45 11 L42 12 L41 15 L40 12 L37 11 Z" fill="#E8D5A3" opacity="0.6"/>
+                            <path d="M50 8 L51 5 L52 8 L55 9 L52 10 L51 13 L50 10 L47 9 Z" fill="#E8D5A3" opacity="0.5"/>
+                            <path d="M58 12 L59 10 L60 12 L62 13 L60 14 L59 16 L58 14 L56 13 Z" fill="#E8D5A3" opacity="0.4"/>
+                        </svg>
+                    </div>
+                    <h3>Recepção</h3>
+                    <p class="time">19:00</p>
+                    <p><strong style="color: var(--dourado);">Casa Roccia</strong></p>
+                    <p>João Pessoa, PB</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="presentes">
+        <div class="container">
+            <h2 class="section-title fade-in">Lista de Presentes</h2>
+            <p class="section-subtitle fade-in">Sua presença é o nosso maior presente</p>
+
+            <p class="gifts-intro fade-in">
+                Se você deseja nos presentear, preparamos uma lista com carinho.
+                Cada item representa um sonho para o nosso novo lar.
+            </p>
+
+            <div class="gifts-grid">
+                <div class="gift-card fade-in">
+                    <div class="gift-image">🛋️</div>
+                    <div class="gift-info">
+                        <h4>Sofá da Sala</h4>
+                        <p class="gift-price">R$ 2.500,00</p>
+                        <button class="gift-btn" onclick="selectGift('Sofá da Sala')">Presentear</button>
+                    </div>
+                </div>
+                <div class="gift-card fade-in">
+                    <div class="gift-image">🍳</div>
+                    <div class="gift-info">
+                        <h4>Jogo de Panelas</h4>
+                        <p class="gift-price">R$ 450,00</p>
+                        <button class="gift-btn" onclick="selectGift('Jogo de Panelas')">Presentear</button>
+                    </div>
+                </div>
+                <div class="gift-card fade-in">
+                    <div class="gift-image">🛏️</div>
+                    <div class="gift-info">
+                        <h4>Jogo de Cama</h4>
+                        <p class="gift-price">R$ 380,00</p>
+                        <button class="gift-btn" onclick="selectGift('Jogo de Cama')">Presentear</button>
+                    </div>
+                </div>
+                <div class="gift-card fade-in">
+                    <div class="gift-image">☕</div>
+                    <div class="gift-info">
+                        <h4>Cafeteira</h4>
+                        <p class="gift-price">R$ 350,00</p>
+                        <button class="gift-btn" onclick="selectGift('Cafeteira')">Presentear</button>
+                    </div>
+                </div>
+                <div class="gift-card fade-in">
+                    <div class="gift-image">🍽️</div>
+                    <div class="gift-info">
+                        <h4>Aparelho de Jantar</h4>
+                        <p class="gift-price">R$ 280,00</p>
+                        <button class="gift-btn" onclick="selectGift('Aparelho de Jantar')">Presentear</button>
+                    </div>
+                </div>
+                <div class="gift-card fade-in">
+                    <div class="gift-image">✈️</div>
+                    <div class="gift-info">
+                        <h4>Lua de Mel</h4>
+                        <p class="gift-price">Qualquer valor</p>
+                        <button class="gift-btn" onclick="selectGift('Lua de Mel')">Contribuir</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pix-section fade-in">
+                <h4>Prefere presentear em dinheiro?</h4>
+                <p>Sua contribuição nos ajuda a realizar nossos sonhos juntos</p>
+                <button class="gift-btn" onclick="contribuir()">Contribuir</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="mensagens">
+        <div class="container">
+            <h2 class="section-title fade-in">Mensagens dos Convidados</h2>
+            <p class="section-subtitle fade-in">Deixe seu carinho para os noivos</p>
+
+            <!-- Formulário para nova mensagem -->
+            <div class="message-form-container fade-in">
+                <form class="message-form" onsubmit="submitMessage(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="msgName">Seu Nome</label>
+                            <input type="text" id="msgName" name="msgName" required placeholder="Como quer ser identificado?">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="msgText">Sua Mensagem</label>
+                        <textarea id="msgText" name="msgText" rows="4" required placeholder="Escreva uma mensagem carinhosa para Guilherme e Brenda..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Enviar Mensagem</button>
+                </form>
+            </div>
+
+            <div class="messages-grid" id="messagesGrid">
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <h2>Guilherme & Brenda</h2>
+        <p>11 de Outubro de 2026</p>
+        <p>João Pessoa, PB</p>
+        <p style="margin-top: 1.5rem; font-size: 0.9rem;">Feito com <span class="heart">amor</span></p>
+    </footer>
+
+    <script>
+        // Countdown Timer
+        function updateCountdown() {
+            const weddingDate = new Date('2026-10-11T16:00:00-03:00').getTime();
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+
+            if (distance > 0) {
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                document.getElementById('days').textContent = String(days).padStart(3, '0');
+                document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+                document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+            } else {
+                document.getElementById('days').textContent = '000';
+                document.getElementById('hours').textContent = '00';
+                document.getElementById('minutes').textContent = '00';
+                document.getElementById('seconds').textContent = '00';
+            }
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Scroll Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Gift Selection
+        function selectGift(giftName) {
+            alert(`Obrigado por escolher presentear: ${giftName}!\n\nEm breve entraremos em contato com as instruções de pagamento.`);
+        }
+
+        // Contribuir
+        function contribuir() {
+            alert('Em breve!');
+        }
+
+        // Submit Message
+        function submitMessage(event) {
+            event.preventDefault();
+            const name = document.getElementById('msgName').value;
+            const text = document.getElementById('msgText').value;
+
+            // Criar novo card de mensagem
+            const messagesGrid = document.getElementById('messagesGrid');
+            const newCard = document.createElement('div');
+            newCard.className = 'message-card new-message';
+            newCard.innerHTML = `
+                <p class="message-text">"${text}"</p>
+                <p class="message-author">— ${name}</p>
+            `;
+
+            // Inserir no início da grid
+            messagesGrid.insertBefore(newCard, messagesGrid.firstChild);
+
+            // Limpar formulário
+            event.target.reset();
+
+            // Feedback visual
+            alert(`Obrigado ${name}! Sua mensagem foi enviada com carinho.`);
+        }
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
